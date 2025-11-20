@@ -1,17 +1,18 @@
 import { z, defineCollection } from "astro:content";
 
-// 1. Definisikan isi Portofolio itu harus punya apa aja
 const portfolioCollection = defineCollection({
-  type: "content", // Tipe konten (artikel/postingan)
+  type: "content",
   schema: z.object({
-    title: z.string(), // Harus punya Judul (teks)
-    image: z.string(), // Harus punya Gambar (path)
-    category: z.string(), // Harus punya Kategori (teks)
-    description: z.string().optional(), // Deskripsi (boleh ada boleh enggak)
+    title: z.string(),
+    // Image akan berupa string path (misal: /images/uploads/foto.jpg)
+    image: z.string(),
+    category: z.string(),
+    description: z.string().optional(),
+    // Tambahkan date agar cocok dengan CMS
+    date: z.date().optional(),
   }),
 });
 
-// 2. Export biar bisa dibaca Astro
 export const collections = {
   portfolio: portfolioCollection,
 };
