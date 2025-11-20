@@ -1,0 +1,334 @@
+---
+import '../styles/global.css';
+
+// 1. Panggil Fungsi Astro
+import { getCollection } from 'astro:content';
+
+// 2. Ambil SEMUA data dari folder 'portfolio'
+const allPortfolio = await getCollection('portfolio');
+---
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ruang Creative by Raden</title>
+
+    <!-- Path gambar asli Anda -->
+    <link rel="icon" href="images/favicon.png" type="image/png" />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS Eksternal -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo-title">
+        <!-- Path gambar asli Anda -->
+        <img src="images/logo.jpg" alt="Logo" />
+        <h1>Ruang Creative by Raden</h1>
+      </div>
+      <nav>
+        <a href="#services">Layanan</a>
+        <a href="#portfolio">Portofolio</a>
+        <a href="#about">Tentang</a>
+        <a href="#contact">Kontak</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h2>Desain Kreatif untuk Brand yang Lebih Hidup</h2>
+      <p>
+        Bangun identitas brandmu dengan logo, branding, desain buku, dan konten
+        sosial media penuh warna dan kreatif.
+      </p>
+      <div class="hero-buttons">
+        <a
+          href="https://wa.me/6285186897872?text=Halo%20Ruang%20Creative,%20saya%20ingin%20bertanya%20tentang%20kerja%20sama."
+          class="btn btn-green"
+          >WhatsApp</a
+        >
+        >
+        <a href="https://instagram.com/ruangcreative.id_" class="btn btn-white"
+          >Instagram</a
+        >
+      </div>
+      <!-- Path gambar asli Anda -->
+      <img src="images/LOGOBEN.png" alt="Hero showcase" />
+    </section>
+
+    <section id="services">
+      <h3>Layanan Kami</h3>
+      <div class="services">
+        <div class="service-card">
+          <div class="icon">🎨</div>
+          <h4>Logo & Branding</h4>
+          <p>Identitas visual yang unik dan mudah diingat.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon">📚</div>
+          <h4>Cover Buku</h4>
+          <p>Desain cover yang menarik perhatian pembaca.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon">📱</div>
+          <h4>Konten Sosial Media</h4>
+          <p>Template dan desain konten agar feed makin estetik.</p>
+        </div>
+
+        <!-- BARU: Kartu Layanan Iklan -->
+        <div class="service-card">
+          <div class="icon">📣</div>
+          <h4>Desain Iklan</h4>
+          <p>Materi iklan kreatif untuk media sosial atau cetak.</p>
+        </div>
+
+        <!-- BARU: Desain Kaos -->
+        <div class="service-card">
+          <div class="icon">👕</div>
+          <h4>Desain Kaos</h4>
+          <p>Desain orisinal untuk kaos komunitas atau brand Anda.</p>
+        </div>
+
+        <!-- BARU: Desain Banner -->
+        <div class="service-card">
+          <div class="icon">🖼️</div>
+          <h4>Desain Banner</h4>
+          <p>Banner profesional untuk web atau acara offline.</p>
+        </div>
+
+        <!-- BARU: Desain CV -->
+        <div class="service-card">
+          <div class="icon">📄</div>
+          <h4>Desain CV</h4>
+          <p>CV kreatif dan ATS-friendly agar dilirik HRD.</p>
+        </div>
+
+        <!-- BARU: Desain PPT -->
+        <div class="service-card">
+          <div class="icon">📊</div>
+          <h4>Desain PPT Perusahaan</h4>
+          <p>Presentasi profesional untuk kebutuhan pitch deck.</p>
+        </div>
+
+        <!-- BARU: Pemesanan Lanyard -->
+        <div class="service-card">
+          <div class="icon">🏷️</div>
+          <h4>Pemesanan Lanyard</h4>
+          <p>Desain dan cetak lanyard kustom untuk event atau kantor.</p>
+        </div>
+      </div>
+
+      <h3 class="paket-title">Paket Desain Logo</h3>
+      <div class="paket">
+        <!-- PAKET BASIC -->
+        <div class="paket-card">
+          <h4>Paket Basic</h4>
+          <!-- DIUBAH: Daftar fitur diperbarui -->
+          <p>
+            ▪️ 1 Design Logo<br />
+            ▪️ PNG/JPG/CDR<br />
+            ▪️ Original Design<br />
+            ▪️ 2x Revisi
+          </p>
+          <div class="price-container">
+            <div class="price-original">Rp 200.000</div>
+            <div class="price">Rp 150.000</div>
+          </div>
+          <a
+            href="https://wa.me/p/25114533764868283/6285186897872"
+            class="btn btn-green"
+            >Pesan</a
+          >
+        </div>
+
+        <!-- PAKET STANDARD (DIPERBAIKI) -->
+        <div class="paket-card">
+          <h4>Paket Standard</h4>
+          <p>
+            ▪️ 1 Design Logo Standard<br />
+            ▪️ PNG/JPG/CDR/AI/PDF file<br />
+            ▪️ 5 Konten Sosmed<br />
+            ▪️ Free Mockup<br />
+            ▪️ Colour Palete/Font Type<br />
+            ▪️ Original Design<br />
+            ▪️ 4x Revisi
+          </p>
+          <div class="price-container">
+            <div class="price-original">Rp 750.000</div>
+            <div class="price">Rp 600.000</div>
+          </div>
+          <a
+            href="https://wa.me/p/24927106206919557/6285186897872"
+            class="btn btn-green"
+            >Pesan</a
+          >
+        </div>
+
+        <!-- PAKET PREMIUM (DIKEMBALIKAN) -->
+        <div class="paket-card">
+          <h4>Paket Premium</h4>
+          <p>
+            ▪️ 1 DesignLogo Eksklusif by request<br />
+            ▪️ PNG/JPG/CDR/AI/PDF file<br />
+            ▪️ 10 Konten Sosmed<br />
+            ▪️ Free Mockup<br />
+            ▪️ Colour Palete/Font Type<br />
+            ▪️ Fhilosophy Logo<br />
+            ▪️ Original Design<br />
+            ▪️ Unlimited Revisi
+          </p>
+          <div class="price-container">
+            <div class="price-original">Rp 1.250.000</div>
+            <div class="price">Rp 1.000.000</div>
+          </div>
+          <a
+            href="https://wa.me/p/24996652253278948/6285186897872"
+            class="btn btn-green"
+            >Pesan</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BAGIAN PORTOFOLIO (DIKEMBALIKAN) ===== -->
+    <section id="portfolio">
+      <h3>Portofolio</h3>
+      <div class="portfolio">
+
+  {allPortfolio.map((project) => (
+    <div class="portfolio-card">
+      <img src={project.data.image} alt={project.data.title} />
+      
+      <div class="portfolio-overlay">
+        <div class="portfolio-title">
+          {project.data.title} <br/>
+          <small style="font-size: 0.8rem;">{project.data.category}</small>
+        </div>
+      </div>
+    </div>
+  ))}
+
+  <a href="/portfolio-logo" class="portfolio-card-link" style="display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.05); color: #333;">
+    <div style="text-align: center;">
+       <span style="font-size: 2rem;">➡️</span><br>
+       Lihat Semua
+    </div>
+  </a>
+
+</div>
+        <!-- Item 1 - Path gambar asli Anda -->
+        <div class="portfolio-card">
+          <img src="images/2.jpg" alt="Desain Poster" />
+          <div class="portfolio-overlay">
+            <div class="portfolio-title">Desain Poster</div>
+          </div>
+        </div>
+        <!-- Item 2 - Path gambar asli Anda (LINK DIPERBAIKI) -->
+        <a href="/portfolio-logo" class="portfolio-card-link">
+          <div class="portfolio-card">
+            <img src="images/3.jpg" alt="Logo Branding" />
+            <div class="portfolio-overlay">
+              <div class="portfolio-title">Logo Branding</div>
+            </div>
+          </div>
+        </a>
+        <!-- Item 3 - Path gambar asli Anda -->
+        <div class="portfolio-card">
+          <img src="images/1.jpg" alt="Cover Buku" />
+          <div class="portfolio-overlay">
+            <div class="portfolio-title">Cover Buku</div>
+          </div>
+        </div>
+        <!-- Item 4 - Path gambar asli Anda -->
+        <div class="portfolio-card">
+          <img src="images/4.jpg" alt="Social Media Kit" />
+          <div class="portfolio-overlay">
+            <div class="portfolio-title">Social Media Kit</div>
+          </div>
+        </div>
+        <!-- Item 5 (Tambahan) - Ganti 'images/kaos.jpg' dengan path Anda -->
+        <div class="portfolio-card">
+          <img src="images/kaos.jpg" alt="Desain Kaos" />
+          <div class="portfolio-overlay">
+            <div class="portfolio-title">Desain Kaos</div>
+          </div>
+        </div>
+        <!-- Item 6 (Tambahan) - Ganti 'images/banner.jpg' dengan path Anda -->
+        <div class="portfolio-card">
+          <img src="images/banner.jpg" alt="Desain Banner" />
+          <div class="portfolio-overlay">
+            <div class="portfolio-title">Desain Banner</div>
+          </div>
+        </div>
+        <!-- Item 7 (Tambahan) - Ganti 'images/lanyard.jpg' dengan path Anda -->
+        <div class="portfolio-card">
+          <img src="images/lanyard.jpg" alt="Desain Lanyard" />
+          <div class="portfolio-overlay">
+            <div class="portfolio-title">Desain Lanyard</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ============================================= -->
+
+    <!-- ===== BARU: BAGIAN SPONSOR ===== -->
+    <section id="sponsors">
+      <h3>Dipercaya Oleh</h3>
+      <div class="sponsor-container">
+        <!-- Ganti 'images/sponsor1.png' dengan path Anda -->
+        <img src="images/sponsor1.png" alt="Sponsor 1" />
+        <img src="images/sponsor2.png" alt="Sponsor 2" />
+        <img src="images/sponsor3.png" alt="Sponsor 3" />
+        <img src="images/sponsor4.png" alt="Sponsor 4" />
+        <img src="images/sponsor5.png" alt="Sponsor 5" />
+      </div>
+    </section>
+    <!-- ================================== -->
+
+    <section id="about">
+      <h3>Tentang Ruang Creative</h3>
+      <p>
+        Ruang Creative by Raden adalah studio desain kecil yang fokus membantu
+        UKM, komunitas, dan penulis menghasilkan visual profesional tanpa ribet.
+        Dijalankan oleh <strong>Raden Asmoko Maulana (desainer grafis)</strong>,
+        kami menawarkan solusi cepat, personal, dan kreatif.
+      </p>
+
+      <div class="about-profile">
+        <!-- Path gambar asli Anda -->
+        <img src="public/images/raden.png" alt="Foto Raden" />
+        <div class="about-info">
+          <h4>Raden Asmoko Maulana — Desainer Grafis</h4>
+          <p>Spesialis: branding, cover buku, konten kreatif</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h3>Kontak</h3>
+      <p>Tertarik bekerja sama? Hubungi kami sekarang!</p>
+      <a
+        href="https://wa.me/6285186897872?text=Halo%20Ruang%20Creative,%20saya%20ingin%20bertanya%20tentang%20kerja%20sama."
+        class="btn btn-green"
+        >WhatsApp</a
+      >
+      <a href="mailto:rraden.maulana18@gmail.com" class="btn btn-white"
+        >Email</a
+      >
+    </section>
+
+    <footer>
+      <p>© 2025 Ruang Creative by Raden • Designed with Cinta❤️</p>
+    </footer>
+  </body>
+</html>

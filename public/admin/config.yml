@@ -1,0 +1,92 @@
+backend:
+  name: git-gateway
+  branch: main # Pastikan branch GitHub-mu namanya 'main'
+
+# Pengaturan Gambar
+media_folder: "public/images/uploads" # Gambar yang diupload lari ke sini
+public_folder: "/images/uploads" # Link yang dibaca website
+
+# URL Websitemu (Opsional, biar tombol 'View Site' jalan)
+site_url: https://ruangcreative.id
+
+# === PENGATURAN ISI KONTEN (CMS) ===
+collections:
+  # 1. MENU PORTOFOLIO
+  # Biar Mas Raden gampang upload hasil desain baru
+  - name: "portfolio"
+    label: "Portofolio"
+    folder: "src/content/portfolio"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Judul Project", name: "title", widget: "string" }
+      - { label: "Gambar Desain", name: "image", widget: "image" }
+      - {
+          label: "Kategori",
+          name: "category",
+          widget: "select",
+          options:
+            ["Logo", "Branding", "Cover Buku", "Sosmed", "Kaos", "Banner"],
+        }
+      - { label: "Deskripsi Singkat", name: "description", widget: "text" }
+      - { label: "Tanggal Upload", name: "date", widget: "datetime" }
+
+  # 2. MENU PAKET HARGA
+  # Biar gampang update harga promo tanpa ngoding
+  - name: "packages"
+    label: "Paket Harga"
+    folder: "src/content/packages"
+    create: true
+    fields:
+      - {
+          label: "Nama Paket",
+          name: "title",
+          widget: "string",
+          default: "Paket Basic",
+        }
+      - {
+          label: "Harga Asli (Coret)",
+          name: "price_original",
+          widget: "string",
+          default: "Rp 200.000",
+        }
+      - {
+          label: "Harga Promo",
+          name: "price_promo",
+          widget: "string",
+          default: "Rp 150.000",
+        }
+      - { label: "Link WhatsApp", name: "whatsapp_link", widget: "string" }
+      - label: "Fitur Paket"
+        name: "features"
+        widget: "list"
+        field: { label: "Item Fitur", name: "item", widget: "string" }
+
+  # 3. MENU LAYANAN
+  # Buat edit teks layanan di halaman depan
+  - name: "services"
+    label: "Layanan Kami"
+    folder: "src/content/services"
+    create: true
+    fields:
+      - { label: "Nama Layanan", name: "title", widget: "string" }
+      - { label: "Ikon (Emoji)", name: "icon", widget: "string" }
+      - { label: "Keterangan", name: "description", widget: "text" }
+
+  # 4. MENU PROFIL (ABOUT)
+  # Buat edit foto profil & deskripsi diri
+  - name: "profile"
+    label: "Profil Saya"
+    files:
+      - name: "personal_info"
+        label: "Info Raden"
+        file: "src/content/about/profile.md"
+        fields:
+          - {
+              label: "Nama Lengkap",
+              name: "name",
+              widget: "string",
+              default: "Raden Asmoko Maulana",
+            }
+          - { label: "Foto Profil", name: "photo", widget: "image" }
+          - { label: "Deskripsi Diri", name: "bio", widget: "markdown" }
