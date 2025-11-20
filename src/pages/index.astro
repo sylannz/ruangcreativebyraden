@@ -1,11 +1,6 @@
 ---
+// Bagian ini namanya Frontmatter (Server Side)
 import '../styles/global.css';
-
-// 1. Panggil Fungsi Astro
-import { getCollection } from 'astro:content';
-
-// 2. Ambil SEMUA data dari folder 'portfolio'
-const allPortfolio = await getCollection('portfolio');
 ---
 <!DOCTYPE html>
 <html lang="id">
@@ -204,28 +199,6 @@ const allPortfolio = await getCollection('portfolio');
     <section id="portfolio">
       <h3>Portofolio</h3>
       <div class="portfolio">
-
-  {allPortfolio.map((project) => (
-    <div class="portfolio-card">
-      <img src={project.data.image} alt={project.data.title} />
-      
-      <div class="portfolio-overlay">
-        <div class="portfolio-title">
-          {project.data.title} <br/>
-          <small style="font-size: 0.8rem;">{project.data.category}</small>
-        </div>
-      </div>
-    </div>
-  ))}
-
-  <a href="/portfolio-logo" class="portfolio-card-link" style="display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.05); color: #333;">
-    <div style="text-align: center;">
-       <span style="font-size: 2rem;">➡️</span><br>
-       Lihat Semua
-    </div>
-  </a>
-
-</div>
         <!-- Item 1 - Path gambar asli Anda -->
         <div class="portfolio-card">
           <img src="images/2.jpg" alt="Desain Poster" />
