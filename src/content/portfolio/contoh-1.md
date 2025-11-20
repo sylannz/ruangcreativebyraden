@@ -1,5 +1,5 @@
 ---
-title: Logo Ruang Creative
+title: Logo Ruang Creative1
 image: /images/logo.jpg
 category: Logo
 description: Desain logo minimalis untuk kedai kopi lokal.
