@@ -1,0 +1,58 @@
+---
+import '../styles/global.css';
+---
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galeri Poster & Banner - Ruang Creative</title>
+    <link rel="icon" href="/images/favicon.png" type="image/png" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      /* Copy style body, header, dll dari portfolio-logo.astro atau biarkan global.css menangani */
+      body { margin: 0; font-family: "Poppins", sans-serif; color: white; background: linear-gradient(to bottom right, #87ceeb, #4169e1, #1e90ff); }
+      header { position: sticky; top: 0; z-index: 100; padding: 20px; display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+      .btn-white { background: white; color: #1e90ff; border: 2px solid white; font-weight: 600; padding: 10px 20px; border-radius: 30px; text-decoration: none; transition: 0.3s; }
+      .btn-white:hover { transform: scale(1.05); }
+      .page-header { padding: 40px 20px; text-align: center; background: rgba(0, 0, 0, 0.1); }
+      #gallery { padding: 50px 20px; max-width: 1200px; margin: 0 auto; }
+      .portfolio-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 30px; }
+      .gallery-item { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.2); display: flex; flex-direction: column; transition: transform 0.3s; }
+      .gallery-item:hover { transform: translateY(-5px); }
+      .gallery-item img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+      .gallery-item-info { padding: 15px; color: #1e1e2f; text-align: left; flex-grow: 1; }
+      .gallery-item-info h4 { color: #4169e1; margin: 0 0 5px 0; }
+      .gallery-item-info p { color: #555; font-size: 0.9rem; margin: 0; }
+      footer { text-align: center; padding: 20px; color: #a7d9ed; }
+      @media (max-width: 768px) { .portfolio-gallery { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <header class="page-header">
+      <h2>Galeri: Poster & Banner</h2>
+      <a href="/" class="btn btn-white">&laquo; Kembali ke Halaman Utama</a>
+    </header>
+
+    <section id="gallery">
+      <div class="portfolio-gallery">
+        <div class="gallery-item">
+          <img src="/images/2.jpg" alt="Desain Poster" />
+          <div class="gallery-item-info">
+            <h4>Poster Event Musik</h4>
+            <p>Desain poster konser dengan nuansa energik dan modern.</p>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="/images/4.jpg" alt="Desain Banner" />
+          <div class="gallery-item-info">
+            <h4>Banner Travel</h4>
+            <p>Banner promosi wisata untuk website travel agent.</p>
+          </div>
+        </div>
+        </div>
+    </section>
+
+    <footer><p>© 2025 Ruang Creative by Raden</p></footer>
+  </body>
+</html>

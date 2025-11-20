@@ -8,8 +8,7 @@ import '../styles/global.css';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Galeri Logo - Ruang Creative</title>
-    <!-- CSS digabung di sini -->
-    <link rel="icon" href="images/favicon.png" type="image/png" />
+    <link rel="icon" href="/images/favicon.png" type="image/png" />
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
       rel="stylesheet"
@@ -23,576 +22,46 @@ import '../styles/global.css';
         margin: 0;
         font-family: "Poppins", Arial, sans-serif;
         color: white;
-        /* === PERUBAHAN WARNA UTAMA DI SINI === */
         /* Gradient dari Biru Langit Cerah ke Biru Laut Dalam */
         background: linear-gradient(to bottom right, #87ceeb, #4169e1, #1e90ff);
       }
 
-      /* HEADER (SUDAH DIUPDATE) */
+      /* HEADER */
       header {
-        position: sticky; /* Membuat header menempel di atas */
+        position: sticky;
         top: 0;
-        z-index: 100; /* Memastikan header di atas elemen lain */
-
+        z-index: 100;
         padding: 20px;
         display: flex;
         justify-content: space-between;
         align-items: center;
-
-        /* Efek Glassmorphism (Kaca Buram) */
-        background: rgba(255, 255, 255, 0.1); /* Background semi-transparan */
-        backdrop-filter: blur(10px); /* Ini yang membuatnya buram */
-        -webkit-backdrop-filter: blur(10px); /* Dukungan untuk Safari */
-        border-bottom: 1px solid rgba(255, 255, 255, 0.2); /* Garis batas tipis */
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
       }
-      .logo-title {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-      header img {
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
-        border: 2px solid white;
-      }
-      nav a {
-        margin: 0 10px;
-        text-decoration: none;
-        color: white;
-        font-weight: bold;
-      }
-      nav a:hover {
-        color: yellow;
-      }
-
-      /* HERO */
-      .hero {
-        text-align: center;
-        padding: 50px 20px;
-      }
-      .hero img {
-        max-width: 400px;
-        width: 100%;
-        height: auto;
-        border-radius: 20px;
-        border: 0px solid white;
-        box-shadow: 0 0px 00px rgba(0, 0, 0, 0.3);
-      }
-      .hero-buttons {
-        margin: 20px 0;
-      }
+      
+      /* TOMBOL */
       .btn {
         display: inline-block;
         padding: 12px 24px;
         margin: 10px;
         border-radius: 30px;
         text-decoration: none;
-        font-weight: 550; /* semi-bold, tidak setebel bold */
+        font-weight: 550; 
         transition: 0.3s;
-      }
-      .btn-green {
-        /* === PERUBAHAN WARNA TOMBOL HIJAU JADI BIRU MUDA === */
-        background: #00bfff; /* Deep Sky Blue */
-        color: white; /* Teks putih agar kontras */
-      }
-      .btn-green:hover {
-        transform: scale(1.05);
       }
       .btn-white {
         background: white;
-        /* === PERUBAHAN WARNA TEKS TOMBOL PUTIH === */
-        color: #1e90ff; /* Dodger Blue (biru tua) */
+        color: #1e90ff;
         border: 2px solid white;
-        font-weight: 600; /* lebih ringan khusus tombol putih */
+        font-weight: 600;
       }
-
       .btn-white:hover {
         transform: scale(1.05);
       }
 
-      /* SERVICES (SUDAH DIPERBAIKI) */
-      #services {
-        padding: 50px 20px;
-        text-align: center;
-      }
-      /* Mengubah layout service cards menjadi tombol/tags */
-      .services {
-        display: flex;
-        flex-wrap: wrap; /* Tombol akan pindah ke baris baru jika tidak muat */
-        justify-content: center; /* Tombol di tengah */
-        gap: 15px; /* Jarak antar tombol */
-        margin-top: 30px;
-      }
-
-      .service-button {
-        background: rgba(255, 255, 255, 0.15); /* Latar belakang glassmorph */
-        backdrop-filter: blur(5px);
-        -webkit-backdrop-filter: blur(5px);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        color: white;
-        padding: 10px 20px;
-        border-radius: 30px; /* Membuatnya bulat (pill shape) */
-        font-size: 0.95rem;
-        font-weight: 500;
-        transition: background 0.3s, transform 0.3s;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-      }
-
-      .service-button:hover {
-        background: rgba(255, 255, 255, 0.3); /* Lebih terang saat di-hover */
-        transform: translateY(-2px); /* Sedikit terangkat */
-      }
-
-      /* PAKET DESAIN */
-      .paket-title {
-        margin-top: 50px;
-      }
-
-      /* Penampung slider paket */
-      .paket-container {
-        position: relative;
-        overflow: hidden; /* Sembunyikan overflow horizontal */
-      }
-
-      .paket {
-        /* MENGGANTI GRID MENJADI FLEX SLIDER */
-        display: flex;
-        overflow-x: auto; /* Memungkinkan scroll horizontal */
-        scroll-snap-type: x mandatory; /* Membuatnya "nempel" saat di-scroll */
-        scroll-behavior: smooth; /* Animasi scroll halus */
-        padding: 10px 20px 20px 20px; /* Padding untuk bayangan & offset */
-        margin-top: 30px;
-        gap: 20px; /* Tetap menggunakan gap */
-
-        /* Menyembunyikan scrollbar */
-        -ms-overflow-style: none; /* IE and Edge */
-        scrollbar-width: none; /* Firefox */
-      }
-      .paket::-webkit-scrollbar {
-        display: none; /* Chrome, Safari, Opera */
-      }
-
-      .paket-card {
-        background: white;
-        color: #1e1e2f;
-        padding: 25px;
-        border-radius: 15px;
-        text-align: center;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        transition: transform 0.3s, box-shadow 0.3s;
-        /* BARU: Menambahkan flexbox untuk meratakan konten */
-        display: flex;
-        flex-direction: column;
-
-        /* BARU: Pengaturan item slider */
-        scroll-snap-align: start; /* Nempel di awal kartu */
-        flex: 0 0 300px; /* Lebar kartu 300px */
-      }
-
-      .paket-card h4 {
-        margin-bottom: 15px;
-        font-size: 20px;
-        font-weight: bold;
-        /* === PERUBAHAN WARNA JUDUL KARTU PAKET === */
-        color: #4169e1; /* Royal Blue */
-      }
-
-      .paket-card p {
-        margin-bottom: 20px;
-        font-size: 14px;
-        line-height: 1.6;
-        text-align: left; /* BARU: Membuat daftar rata kiri */
-        padding-left: 15px; /* BARU: Memberi sedikit spasi kiri */
-        /* BARU: Membuat daftar fitur mengisi ruang kosong */
-        flex-grow: 1;
-      }
-
-      .paket-card .price {
-        font-size: 1.9rem; /* DIUBAH: Sedikit lebih besar */
-        font-weight: 700; /* DIUBAH: Ditebalkan */
-        margin-bottom: 15px;
-        /* === PERUBAHAN WARNA HARGA KARTU PAKET === */
-        color: #e63946; /* BARU: Warna diskon jadi merah ikonik */
-      }
-
-      /* Hover animasi */
-      .paket-card:hover {
-        transform: scale(1.05);
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-      }
-
-      /* Fix for price display */
-      .price-container {
-        margin-bottom: 15px;
-      }
-      .price-original {
-        font-size: 14px;
-        font-weight: 400;
-        color: #555;
-        text-decoration: line-through;
-        margin-bottom: -5px;
-      }
-      .paket-card .price {
-        margin-bottom: 0;
-      }
-
-      /* PORTFOLIO (SUDAH DIUPDATE) */
-      #portfolio {
-        padding: 50px 20px;
-        text-align: center;
-      }
-      /* Penampung slider portofolio */
-      .portfolio-container {
-        position: relative;
-        overflow: hidden; /* Sembunyikan overflow horizontal */
-      }
-      .portfolio {
-        /* MENGGANTI GRID MENJADI FLEX SLIDER */
-        display: flex;
-        overflow-x: auto; /* Memungkinkan scroll horizontal */
-        scroll-snap-type: x mandatory; /* Membuatnya "nempel" saat di-scroll */
-        scroll-behavior: smooth; /* Animasi scroll halus */
-        padding: 10px 20px 20px 20px; /* Padding untuk bayangan & offset */
-        margin-top: 30px;
-        gap: 20px; /* Tetap menggunakan gap */
-
-        /* Menyembunyikan scrollbar */
-        -ms-overflow-style: none; /* IE and Edge */
-        scrollbar-width: none; /* Firefox */
-      }
-      .portfolio::-webkit-scrollbar {
-        display: none; /* Chrome, Safari, Opera */
-      }
-
-      /* BARU: Mengubah kartu portfolio menjadi link */
-      .portfolio-card-link {
-        text-decoration: none; /* Hapus garis bawah link */
-        display: block; /* Agar bisa di-flex */
-        color: inherit; /* Warisi warna teks */
-        scroll-snap-align: start; /* Nempel di awal kartu */
-        flex: 0 0 300px; /* Lebar kartu 300px, tidak membesar/mengecil */
-      }
-
-      .portfolio-card {
-        background: white;
-        border-radius: 15px;
-        overflow: hidden; /* Penting agar gambar tidak keluar radius */
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-        transition: transform 0.3s, box-shadow 0.3s;
-        position: relative; /* Penting untuk overlay */
-        width: 100%; /* Kartu mengisi penuh link */
-      }
-
-      .portfolio-card img {
-        width: 100%;
-        height: 200px;
-        object-fit: cover;
-        transition: transform 0.3s ease; /* Tambahkan transisi zoom */
-      }
-
-      .portfolio-overlay {
-        position: absolute; /* Menimpa gambar */
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        /* === PERUBAHAN WARNA OVERLAY PORTFOLIO === */
-        background: rgba(65, 105, 225, 0.8); /* Royal Blue transparan */
-        color: white;
-
-        display: flex;
-        justify-content: center;
-        align-items: center;
-
-        opacity: 0; /* Sembunyi secara default */
-        transition: opacity 0.3s ease;
-      }
-
-      .portfolio-title {
-        padding: 12px;
-        text-align: center;
-        font-weight: 600;
-        font-size: 18px;
-        font-family: "Poppins", Arial, sans-serif;
-        color: #fff; /* Pastikan warna teks putih */
-        background: none; /* Hapus background putih lama */
-      }
-
-      .portfolio-card-link:hover .portfolio-card {
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-        transform: scale(1.05); /* Zoom pada kartu saat link di-hover */
-      }
-
-      .portfolio-card-link:hover .portfolio-overlay {
-        opacity: 1; /* Tampilkan overlay saat hover */
-      }
-
-      .portfolio-card-link:hover .portfolio-card img {
-        transform: scale(1.1); /* Beri efek zoom pada gambar */
-      }
-
-      /* BARU: SPONSOR SECTION */
-      #sponsors {
-        padding: 40px 20px;
-        text-align: center;
-        background: rgba(
-          0,
-          0,
-          0,
-          0.05
-        ); /* Latar belakang sedikit beda agar terpisah */
-      }
-
-      #sponsors h3 {
-        margin-bottom: 30px;
-        color: #f0f8ff; /* Warna teks biru muda (AliceBlue) agar kontras */
-      }
-
-      .sponsor-container {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        align-items: center;
-        gap: 30px;
-      }
-
-      .sponsor-logo {
-        max-height: 50px; /* Menyamakan tinggi logo */
-        max-width: 150px;
-        filter: grayscale(100%) opacity(0.7); /* Grayscale dan sedikit transparan */
-        transition: filter 0.3s, opacity 0.3s;
-      }
-
-      .sponsor-logo:hover {
-        filter: grayscale(0%) opacity(1); /* Tampilkan warna asli saat hover */
-      }
-
-      /* ABOUT */
-      #about {
-        padding: 50px 20px;
-        text-align: center;
-        max-width: 700px;
-        margin: auto;
-      }
-      .about-profile {
-        margin-top: 30px;
-        display: flex;
-        align-items: center; /* sejajarkan teks ke tengah foto */
-        justify-content: center;
-        gap: 20px;
-      }
-
-      .about-info {
-        text-align: left; /* teks rata kiri */
-      }
-
-      .about-profile img {
-        width: 150px;
-        height: 150px;
-        border-radius: 50%;
-        border: 3px solid white;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-        object-fit: cover;
-      }
-
-      .about-info h4 {
-        margin: 0;
-        font-size: 20px;
-        font-weight: 600;
-        color: #fff;
-      }
-
-      .about-info p {
-        margin: 5px 0 0;
-        font-size: 14px;
-        color: #f3f4f6;
-      }
-
-      /* CONTACT */
-      .contact {
-        text-align: center;
-        padding: 50px 20px;
-      }
-
-      /* FOOTER */
-      footer {
-        text-align: center;
-        padding: 20px;
-        /* === PERUBAHAN WARNA TEKS FOOTER === */
-        color: #a7d9ed; /* Biru muda pucat */
-      }
-
-      /* === RESPONSIVE DESIGN (SUDAH DISESUAIKAN UNTUK HP) === */
-      @media (max-width: 768px) {
-        header {
-          flex-direction: column;
-          text-align: center;
-          padding: 15px; /* (UPDATE) Kurangi padding header */
-        }
-
-        /* (BARU) Kecilkan judul H1 di header */
-        .logo-title h1 {
-          font-size: 1.5rem;
-        }
-
-        /* (BARU) Kecilkan logo */
-        header img {
-          width: 40px;
-          height: 40px;
-        }
-
-        nav {
-          margin-top: 15px;
-        }
-
-        /* (BARU) Kecilkan font & margin nav link */
-        nav a {
-          margin: 5px 7px;
-          font-size: 0.9rem;
-        }
-
-        .hero {
-          padding: 30px 15px;
-        }
-
-        /* (BARU) Kecilkan font di hero */
-        .hero h2 {
-          font-size: 1.8rem;
-          line-height: 1.3; /* Perbaiki jarak baris */
-        }
-        .hero p {
-          font-size: 0.95rem;
-        }
-
-        /* (BARU) Susun tombol hero ke bawah */
-        .hero-buttons {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 10px; /* Jarak antar tombol */
-          margin-top: 30px;
-        }
-
-        /* (BARU) Buat tombol lebih seragam */
-        .btn {
-          width: 80%;
-          max-width: 300px;
-          box-sizing: border-box; /* Agar padding tidak merusak lebar */
-          margin: 5px 0; /* Atur margin vertikal */
-        }
-
-        .hero img {
-          max-width: 100%;
-          height: auto;
-          margin-top: 30px; /* (UPDATE) Beri jarak lebih */
-        }
-
-        /* (BARU) Kecilkan semua H3 */
-        h3 {
-          font-size: 1.6rem;
-        }
-
-        /* (BARU) Kurangi padding di semua section */
-        #services,
-        #portfolio,
-        #about,
-        #contact,
-        #sponsors {
-          padding: 30px 15px;
-        }
-
-        /* ATURAN BARU UNTUK LAYANAN */
-        .services {
-          /* Tidak perlu grid-template-columns, flex-wrap sudah cukup */
-          gap: 10px; /* Kurangi gap di HP */
-        }
-        .service-button {
-          font-size: 0.9rem;
-          padding: 8px 15px;
-        }
-
-        .about-profile {
-          flex-direction: column; /* foto di atas, teks di bawah */
-          text-align: center;
-        }
-
-        /* (BARU) Kecilkan foto profil */
-        .about-profile img {
-          width: 120px;
-          height: 120px;
-        }
-
-        .about-info {
-          text-align: center; /* rata tengah di layar kecil */
-        }
-
-        /* BARU: Susun tombol kontak ke bawah */
-        #contact .btn {
-          display: block; /* Agar jadi 1 baris penuh */
-          margin: 10px auto; /* Otomatis center & beri jarak */
-        }
-
-        /* BARU: Menyesuaikan kartu portfolio di HP */
-        .portfolio-card-link {
-          flex: 0 0 85%; /* Kartu di HP lebarnya 85% layar */
-        }
-
-        /* BARU: Menyesuaikan kartu paket di HP */
-        .paket-card {
-          flex: 0 0 85%; /* Kartu di HP lebarnya 85% layar */
-        }
-      }
-
-      /* BARU: Aturan untuk Tablet (2 kolom) */
-      @media (min-width: 769px) and (max-width: 1024px) {
-        .services {
-          /* Tidak perlu grid-template-columns, flex-wrap sudah cukup */
-        }
-      }
-
-      /* === (BARU) ANIMASI LOAD === */
-
-      /* 1. Definisikan animasinya */
-      @keyframes fadeInSlideUp {
-        from {
-          opacity: 0;
-          transform: translateY(20px); /* Mulai dari bawah 20px */
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0); /* Kembali ke posisi normal */
-        }
-      }
-
-      /* 2. Terapkan ke elemen-elemen hero */
-
-      .hero h2 {
-        /* Terapkan animasi: nama, durasi, tipe, dan tetap di akhir */
-        animation: fadeInSlideUp 0.8s ease-out forwards;
-      }
-
-      .hero p {
-        animation: fadeInSlideUp 0.8s ease-out 0.2s forwards;
-        opacity: 0; /* Sembunyikan dulu agar animasi delay bekerja */
-      }
-
-      .hero .hero-buttons {
-        animation: fadeInSlideUp 0.8s ease-out 0.4s forwards;
-        opacity: 0; /* Sembunyikan dulu */
-      }
-
-      .hero img {
-        animation: fadeInSlideUp 0.8s ease-out 0.6s forwards;
-        opacity: 0; /* Sembunyikan dulu */
-      }
-
-      .hero .hero-image {
-        animation: fadeInSlideUp 0.8s ease-out 0.6s forwards;
-        opacity: 0;
-      }
-
-      /* === (BARU) HALAMAN PORTOFOLIO DETAIL === */
+      /* PAGE HEADER */
       .page-header {
         padding: 40px 20px;
         text-align: center;
@@ -606,11 +75,11 @@ import '../styles/global.css';
         animation: fadeInSlideUp 0.8s ease-out forwards;
       }
       .page-header .btn {
-        /* Tambahkan opacity 0 untuk animasi */
         animation: fadeInSlideUp 0.8s ease-out 0.2s forwards;
         opacity: 0;
       }
 
+      /* GALLERY */
       #gallery {
         padding: 50px 20px;
         max-width: 1200px;
@@ -620,22 +89,20 @@ import '../styles/global.css';
 
       .portfolio-gallery {
         display: grid;
-        /* Tiga kolom di desktop, dua di tablet, satu di HP */
+        /* Tiga kolom di desktop */
         grid-template-columns: repeat(3, 1fr);
         gap: 20px;
         margin-top: 30px;
       }
 
-      /* ===== PERUBAHAN DI SINI ===== */
       .gallery-item {
-        background: white; /* Kartu jadi putih */
+        background: white;
         border-radius: 15px;
         overflow: hidden;
         box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
         transition: transform 0.3s, box-shadow 0.3s;
         animation: fadeInSlideUp 0.8s ease-out forwards;
         opacity: 0;
-        /* BARU: Menggunakan flex column */
         display: flex;
         flex-direction: column;
       }
@@ -651,31 +118,46 @@ import '../styles/global.css';
         /* Memaksa rasio 1:1 (kotak) */
         aspect-ratio: 1 / 1;
         object-fit: cover;
-        /* Hapus border-radius dari gambar */
       }
 
-      /* BARU: Info box untuk deskripsi */
       .gallery-item-info {
         padding: 15px;
         text-align: left;
-        color: #1e1e2f; /* Warna teks gelap */
-        /* BARU: Memastikan deskripsi mengisi sisa ruang jika perlu */
+        color: #1e1e2f;
         flex-grow: 1;
       }
       .gallery-item-info h4 {
         margin: 0 0 5px 0;
         font-size: 1.1rem;
-        color: #4169e1; /* Warna biru */
+        color: #4169e1;
       }
       .gallery-item-info p {
         margin: 0;
         font-size: 0.9rem;
-        color: #555; /* Warna teks abu-abu */
+        color: #555;
         line-height: 1.5;
       }
-      /* ===== AKHIR PERUBAHAN ===== */
 
-      /* Aturan responsif untuk galeri */
+      /* ANIMASI */
+      @keyframes fadeInSlideUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* FOOTER */
+      footer {
+        text-align: center;
+        padding: 20px;
+        color: #a7d9ed;
+      }
+
+      /* RESPONSIF */
       @media (max-width: 1024px) {
         .portfolio-gallery {
           grid-template-columns: repeat(2, 1fr);
@@ -687,112 +169,95 @@ import '../styles/global.css';
           font-size: 1.8rem;
         }
         .portfolio-gallery {
-          grid-template-columns: 1fr; /* 1 kolom di HP */
+          grid-template-columns: 1fr;
         }
       }
     </style>
   </head>
   <body>
-    <!-- Header Halaman Baru -->
     <header class="page-header">
       <h2>Galeri Portofolio: Logo Branding</h2>
-      <a href="index.html" class="btn btn-white" style="text-decoration: none"
+      
+      <a href="/" class="btn btn-white" style="text-decoration: none"
         >&laquo; Kembali ke Halaman Utama</a
       >
     </header>
 
-    <!-- Galeri Gambar (Struktur HTML Diperbarui) -->
     <section id="gallery">
       <div class="portfolio-gallery">
-        <!-- Item 1 -->
+        
         <div class="gallery-item" style="animation-delay: 0.1s">
           <img
-            src="public/images/logo-gallery/ruangcreative.jpg"
+            src="/images/logo-gallery/ruangcreative.jpg"
             alt="Desain Logo 1"
           />
           <div class="gallery-item-info">
             <h4>Logo Ruang Creative</h4>
-            <!-- DESKRIPSI DIPERPANJANG -->
             <p>
               Logo "Ruang Creative by Raden" adalah wordmark modern yang
               diperkuat dengan monogram inisial "RC" yang dinamis. Desain yang
-              tegas dan terhubung ini mencerminkan presisi dan alur kerja yang
-              profesional, sementara tambahan "by Raden" memberikan sentuhan
-              personal dan eksklusif.
+              tegas mencerminkan profesionalitas.
             </p>
           </div>
         </div>
-        <!-- Item 2 -->
+
         <div class="gallery-item" style="animation-delay: 0.2s">
-          <img src="public/images/logo-gallery/1.jpg" alt="Desain Logo 2" />
+          <img src="/images/logo-gallery/1.jpg" alt="Desain Logo 2" />
           <div class="gallery-item-info">
             <h4>Logo Tradha Group Leadership</h4>
-            <!-- DESKRIPSI DIPERPANJANG -->
             <p>
               Logo ini melambangkan kepemimpinan yang suportif (tangan) sebagai
-              akar dari pertumbuhan (pohon). Daun-daun yang dibentuk dari figur
-              manusia merepresentasikan kesatuan tim yang solid sebagai kunci
-              kesuksesan organisasi
+              akar dari pertumbuhan (pohon).
             </p>
           </div>
         </div>
-        <!-- Item 3 -->
+
         <div class="gallery-item" style="animation-delay: 0.3s">
-          <img src="public/images/logo-gallery/kebumen.jpg" alt="Desain Logo 3" />
+          <img src="/images/logo-gallery/kebumen.jpg" alt="Desain Logo 3" />
           <div class="gallery-item-info">
             <h4>Logo HUT Kebumen</h4>
-            <!-- DESKRIPSI DIPERPANJANG -->
             <p>
               Logo ini secara dinamis membentuk angka "396" dari elemen ombak
-              dan sayap Burung Walet. Desain ini merayakan kekayaan maritim dan
-              ikon kebanggaan lokal, sementara palet warna cerahnya memancarkan
-              semangat optimisme dan kreativitas masyarakat Kebumen.
+              dan sayap Burung Walet.
             </p>
           </div>
         </div>
-        <!-- Item 4 -->
+
         <div class="gallery-item" style="animation-delay: 0.4s">
-          <img src="public/images/logo-gallery/logo4.jpg" alt="Desain Logo 4" />
+          <img src="/images/logo-gallery/logo4.jpg" alt="Desain Logo 4" />
           <div class="gallery-item-info">
             <h4>Brand Es Teh</h4>
-            <!-- DESKRIPSI DIPERPANJANG -->
             <p>
               Desain logo yang segar dan modern untuk brand minuman "Teh Manis".
-              Tantangannya adalah menciptakan visual yang "menyegarkan" dan
-              menonjol di antara pesaing.
             </p>
           </div>
         </div>
-        <!-- Item 5 -->
+
         <div class="gallery-item" style="animation-delay: 0.5s">
-          <img src="public/images/logo-gallery/logo5.jpg" alt="Desain Logo 5" />
+          <img src="/images/logo-gallery/logo5.jpg" alt="Desain Logo 5" />
           <div class="gallery-item-info">
             <h4>Logo Fotografer</h4>
-            <!-- DESKRIPSI DIPERPANJANG -->
             <p>
               Logo inisial "R" untuk portofolio fotografer profesional (Raden
-              A.M). Desain ini menggabungkan elemen lensa kamera secara halus di
-              dalam huruf R.
+              A.M).
             </p>
           </div>
         </div>
-        <!-- Item 6 -->
+
         <div class="gallery-item" style="animation-delay: 0.6s">
-          <img src="public/images/logo-gallery/logo6.jpg" alt="Desain Logo 6" />
+          <img src="/images/logo-gallery/logo6.jpg" alt="Desain Logo 6" />
           <div class="gallery-item-info">
             <h4>Logo Clothing</h4>
-            <!-- DESKRIPSI DIPERPANJANG -->
             <p>
               Desain untuk brand clothing "RC Apparel". Konsepnya adalah gaya
-              urban dan simpel yang mudah diaplikasikan untuk sablon kaos, topi,
-              dan label.
+              urban dan simpel.
             </p>
           </div>
         </div>
+
       </div>
     </section>
 
-    <!-- Footer yang sama -->
     <footer>
       <p>© 2025 Ruang Creative by Raden • Designed with Cinta❤️</p>
     </footer>
