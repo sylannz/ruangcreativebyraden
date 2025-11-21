@@ -1,0 +1,34 @@
+---
+// Header.astro
+---
+
+<header>
+  <div class="logo-title">
+    <a href="/" style="text-decoration: none; display: flex; align-items: center; gap: 10px; color: white;">
+      <img src="/images/logo.jpg" alt="Logo" />
+      <h1>Ruang Creative</h1>
+    </a>
+  </div>
+
+  <div class="menu-toggle" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <nav class="nav-menu">
+    <div class="mobile-menu-header">
+      <div class="mobile-logo">
+        <img src="/images/logo.jpg" alt="Logo Kecil" />
+        <span>Ruang Creative</span>
+      </div>
+      <div class="close-btn" onclick="toggleMenu()">&times;</div>
+    </div>
+
+    <a href="/" onclick="toggleMenu()">Beranda</a>
+    <a href="/services" onclick="toggleMenu()">Layanan</a>
+    <a href="/#portfolio" onclick="toggleMenu()">Portofolio</a>
+    <a href="/#about" onclick="toggleMenu()">Tentang</a>
+    <a href="/#contact" onclick="toggleMenu()">Kontak</a>
+  </nav>
+</header>

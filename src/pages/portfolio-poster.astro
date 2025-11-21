@@ -1,58 +1,101 @@
 ---
-import '../styles/global.css';
+import MainLayout from '../layouts/MainLayout.astro';
+
+// Data Poster (Bisa dipisah ke file JSON/TS jika ingin lebih rapi, tapi di sini hardcode agar mudah dibaca)
+const items = [
+  { img: "/images/2.jpg", title: "Poster HUT RI & Kebumen", desc: "Desain poster perayaan gabungan dengan nuansa patriotik dan lokal." },
+  { img: "/images/2.jpg", title: "Poster Konser Amal", desc: "Visual dinamis untuk acara musik pemuda 'Sound of Unity'." },
+  { img: "/images/2.jpg", title: "Poster Webinar Edukasi", desc: "Layout bersih dan informatif untuk seminar online profesional." },
+  { img: "/images/2.jpg", title: "Poster Promo Produk", desc: "Desain iklan cetak untuk peluncuran menu baru 'Kopi Senja'." },
+  { img: "/images/2.jpg", title: "Poster Lomba Desain", desc: "Publikasi event kompetisi kreatif tingkat kabupaten." },
+  { img: "/images/2.jpg", title: "Iklan Layanan Masyarakat", desc: "Kampanye 'Jaga Kebersihan Pantai' dengan ilustrasi menarik." }
+];
 ---
-<!DOCTYPE html>
-<html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Galeri Poster & Banner - Ruang Creative</title>
-    <link rel="icon" href="/images/favicon.png" type="image/png" />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <style>
-      /* Copy style body, header, dll dari portfolio-logo.astro atau biarkan global.css menangani */
-      body { margin: 0; font-family: "Poppins", sans-serif; color: white; background: linear-gradient(to bottom right, #87ceeb, #4169e1, #1e90ff); }
-      header { position: sticky; top: 0; z-index: 100; padding: 20px; display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
-      .btn-white { background: white; color: #1e90ff; border: 2px solid white; font-weight: 600; padding: 10px 20px; border-radius: 30px; text-decoration: none; transition: 0.3s; }
-      .btn-white:hover { transform: scale(1.05); }
-      .page-header { padding: 40px 20px; text-align: center; background: rgba(0, 0, 0, 0.1); }
-      #gallery { padding: 50px 20px; max-width: 1200px; margin: 0 auto; }
-      .portfolio-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 30px; }
-      .gallery-item { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.2); display: flex; flex-direction: column; transition: transform 0.3s; }
-      .gallery-item:hover { transform: translateY(-5px); }
-      .gallery-item img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
-      .gallery-item-info { padding: 15px; color: #1e1e2f; text-align: left; flex-grow: 1; }
-      .gallery-item-info h4 { color: #4169e1; margin: 0 0 5px 0; }
-      .gallery-item-info p { color: #555; font-size: 0.9rem; margin: 0; }
-      footer { text-align: center; padding: 20px; color: #a7d9ed; }
-      @media (max-width: 768px) { .portfolio-gallery { grid-template-columns: 1fr; } }
-    </style>
-  </head>
-  <body>
-    <header class="page-header">
-      <h2>Galeri: Poster & Banner</h2>
-      <a href="/" class="btn btn-white">&laquo; Kembali ke Halaman Utama</a>
-    </header>
 
-    <section id="gallery">
-      <div class="portfolio-gallery">
-        <div class="gallery-item">
-          <img src="/images/2.jpg" alt="Desain Poster" />
+<style>
+  /* Style Khusus Halaman Ini */
+  #gallery {
+    padding: 50px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .portfolio-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+  }
+  .gallery-item {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeInSlideUp 0.8s ease-out forwards;
+    opacity: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  }
+  .gallery-item img {
+    width: 100%;
+    display: block;
+    /* === KHUSUS POSTER: Rasio 3:4 === */
+    aspect-ratio: 3 / 4; 
+    object-fit: cover;
+  }
+  .gallery-item-info {
+    padding: 20px;
+    text-align: left;
+    color: #1e1e2f;
+    flex-grow: 1;
+  }
+  .gallery-item-info h4 {
+    margin: 0 0 8px 0;
+    font-size: 1.1rem;
+    color: #4169e1;
+    font-weight: 700;
+  }
+  .gallery-item-info p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 1024px) {
+    .portfolio-gallery { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .portfolio-gallery { grid-template-columns: 1fr; }
+  }
+  @keyframes fadeInSlideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<MainLayout title="Galeri Desain Poster">
+  <div class="page-header">
+    <h2>Galeri Desain Poster</h2>
+    <p>Karya poster kreatif untuk event, promosi, dan kampanye.</p>
+  </div>
+
+  <section id="gallery">
+    <div class="portfolio-gallery">
+      {items.map((item, index) => (
+        <div class="gallery-item" style={`animation-delay: ${0.1 * (index + 1)}s`}>
+          <img src={item.img} alt={item.title} />
           <div class="gallery-item-info">
-            <h4>Poster Event Musik</h4>
-            <p>Desain poster konser dengan nuansa energik dan modern.</p>
+            <h4>{item.title}</h4>
+            <p>{item.desc}</p>
           </div>
         </div>
-        <div class="gallery-item">
-          <img src="/images/4.jpg" alt="Desain Banner" />
-          <div class="gallery-item-info">
-            <h4>Banner Travel</h4>
-            <p>Banner promosi wisata untuk website travel agent.</p>
-          </div>
-        </div>
-        </div>
-    </section>
-
-    <footer><p>© 2025 Ruang Creative by Raden</p></footer>
-  </body>
-</html>
+      ))}
+    </div>
+  </section>
+</MainLayout>
