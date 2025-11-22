@@ -1,7 +1,15 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 
-// CSS khusus halaman ini bisa ditaruh di blok style scoped atau global
+const items = [
+  { img: "/images/logo-gallery/ruangcreative.jpg", title: "Logo Ruang Creative", desc: "Monogram inisial RC modern yang mencerminkan presisi profesional."},
+  { img: "/images/logo-gallery/kebumen.jpg", title: "Logo HUT Kebumen", desc: "Angka 396 dinamis dari elemen ombak dan burung walet khas daerah." },
+  { img: "/images/logo-gallery/logoleadership.jpg", title: "Logo Tradha Group", desc: "Filosofi kepemimpinan (tangan) dan pertumbuhan (pohon) yang solid." },
+  { img: "/images/logo-gallery/dolankebumen.jpg", title: "Logo Dolan Kebumen", desc: "Desain elegan dan ilmiah untuk buku panduan wisata alam." },
+  { img: "/images/logo-gallery/ruangcreative1.jpg", title: "Logo Aplikasi", desc: "Desain cover buku pelajaran yang bersih dan formal." },
+  { img: "/images/logo-gallery/ruangcreative2.jpg", title: "Logo Kopi Senja", desc: "Konsep abstrak dan artistik untuk kumpulan puisi." }
+  
+];
 ---
 
 <style>
@@ -35,7 +43,8 @@ import MainLayout from '../layouts/MainLayout.astro';
   .gallery-item img {
     width: 100%;
     display: block;
-    aspect-ratio: 1 / 1; /* Sesuaikan dengan jenis portofolio */
+    /* === KHUSUS BUKU: Rasio 2:3 === */
+    aspect-ratio: 2 / 3; 
     object-fit: cover;
   }
   .gallery-item-info {
@@ -50,8 +59,13 @@ import MainLayout from '../layouts/MainLayout.astro';
     color: #4169e1;
     font-weight: 700;
   }
-  
-  /* Responsif */
+  .gallery-item-info p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.6;
+  }
+
   @media (max-width: 1024px) {
     .portfolio-gallery { grid-template-columns: repeat(2, 1fr); }
   }
@@ -64,7 +78,7 @@ import MainLayout from '../layouts/MainLayout.astro';
   }
 </style>
 
-<MainLayout title="Galeri Logo">
+<MainLayout title="Galeri Cover Buku">
   <div class="page-header">
     <h2>Galeri Logo Branding</h2>
     <p>Koleksi identitas visual terbaik karya Ruang Creative.</p>
@@ -72,27 +86,15 @@ import MainLayout from '../layouts/MainLayout.astro';
 
   <section id="gallery">
     <div class="portfolio-gallery">
-      <div class="gallery-item" style="animation-delay: 0.1s">
-        <img src="/images/logo-gallery/ruangcreative.jpg" alt="Logo Ruang Creative" />
-        <div class="gallery-item-info">
-          <h4>Logo Ruang Creative</h4>
-          <p>Monogram inisial "RC" modern yang mencerminkan presisi profesional.</p>
+      {items.map((item, index) => (
+        <div class="gallery-item" style={`animation-delay: ${0.1 * (index + 1)}s`}>
+          <img src={item.img} alt={item.title} />
+          <div class="gallery-item-info">
+            <h4>{item.title}</h4>
+            <p>{item.desc}</p>
+          </div>
         </div>
-      </div>
-      <div class="gallery-item" style="animation-delay: 0.2s">
-        <img src="/images/logo-gallery/1.jpg" alt="Logo Tradha Group" />
-        <div class="gallery-item-info">
-          <h4>Logo Tradha Group</h4>
-          <p>Filosofi kepemimpinan (tangan) dan pertumbuhan (pohon) yang solid.</p>
-        </div>
-      </div>
-      <div class="gallery-item" style="animation-delay: 0.3s">
-        <img src="/images/logo-gallery/kebumen.jpg" alt="Logo HUT Kebumen" />
-        <div class="gallery-item-info">
-          <h4>Logo HUT Kebumen</h4>
-          <p>Angka "396" dinamis dari elemen ombak dan burung walet khas daerah.</p>
-        </div>
-      </div>
-      </div>
+      ))}
+    </div>
   </section>
 </MainLayout>
