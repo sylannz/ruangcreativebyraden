@@ -18,6 +18,13 @@ import MainLayout from '../layouts/MainLayout.astro';
       <a href="https://instagram.com/ruangcreative.id_" class="btn btn-white" target="_blank"
         >Instagram</a
       >
+      <!-- TOMBOL LACAK PESANAN DENGAN IKON & GAYA BERBEDA -->
+      <a href="https://trackingpelanggan-ruangcreative.netlify.app/" target="_blank" class="btn btn-track">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        Lacak Pesanan
+      </a>
+    </div>
+
     </div>
 
     <div class="news-slider-container">
@@ -43,67 +50,78 @@ import MainLayout from '../layouts/MainLayout.astro';
             <p>Buat feed Instagram travel kamu makin estetik sekarang!</p>
           </div>
         </div>
+        <div class="news-card-image" style="background-image: url('https://picsum.photos/id/3/600/400');">
+          <div class="news-overlay">
+            <span class="news-label" style="background: #e63946">Project Terbaru</span>
+            <h3>Cover Buku Sri Geopark</h3>
+            <p>Eksplorasi visual kekayaan alam Kebumen.</p>
+          </div>
+        </div>
+         <div class="news-card-image" style="background-image: url('https://picsum.photos/id/5/600/400');">
+          <div class="news-overlay">
+            <span class="news-label" style="background: #3498db">Tips</span>
+            <h3>Tips Memilih Warna Brand</h3>
+            <p>Gunakan psikologi warna yang tepat.</p>
+          </div>
+        </div>
+        <div class="news-card-image" style="background-image: url('https://picsum.photos/id/6/600/400');">
+          <div class="news-overlay">
+            <span class="news-label" style="background: #9b59b6">Event</span>
+            <h3>Open Workshop Desain</h3>
+            <p>Segera hadir kelas desain online.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <h3 class="paket-title" style="text-align: center">Paket Desain Logo</h3>
 
-  <section class="paket-section" style="padding: 0 20px">
-    <div class="paket">
-      <div class="paket-card">
-        <h4>Paket Basic</h4>
-        <p>
-          ▪️ 1 Design Logo<br />
-          ▪️ PNG/JPG/CDR<br />
-          ▪️ Original Design<br />
-          ▪️ 2x Revisi
-        </p>
-        <div class="price-container">
-          <div class="price-original">Rp 200.000</div>
-          <div class="price">Rp 150.000</div>
-        </div>
-        <a href="https://wa.me/p/25114533764868283/6285186897872" class="btn btn-green">Pesan</a>
+ <div class="paket">
+    <!-- Paket Basic -->
+    <div class="paket-card basic">
+      <h4>Paket Basic</h4>
+      <p>▪️ 1 Design Logo<br>▪️ PNG/JPG/CDR<br>▪️ Original Design<br>▪️ 2x Revisi</p>
+      <div class="price-container">
+        <div class="price-original">Rp 200.000</div>
+        <div class="price">Rp 150.000</div>
       </div>
-
-      <div class="paket-card">
-        <h4>Paket Standard</h4>
-        <p>
-          ▪️ 1 Design Logo Standard<br />
-          ▪️ PNG/JPG/CDR/AI/PDF file<br />
-          ▪️ 5 Konten Sosmed<br />
-          ▪️ Free Mockup<br />
-          ▪️ Colour Palete/Font Type<br />
-          ▪️ Original Design<br />
-          ▪️ 4x Revisi
-        </p>
-        <div class="price-container">
-          <div class="price-original">Rp 750.000</div>
-          <div class="price">Rp 600.000</div>
-        </div>
-        <a href="https://wa.me/p/24927106206919557/6285186897872" class="btn btn-green">Pesan</a>
-      </div>
-
-      <div class="paket-card">
-        <h4>Paket Premium</h4>
-        <p>
-          ▪️ 1 DesignLogo Eksklusif by request<br />
-          ▪️ PNG/JPG/CDR/AI/PDF file<br />
-          ▪️ 10 Konten Sosmed<br />
-          ▪️ Free Mockup<br />
-          ▪️ Colour Palete/Font Type<br />
-          ▪️ Fhilosophy Logo<br />
-          ▪️ Original Design<br />
-          ▪️ Unlimited Revisi
-        </p>
-        <div class="price-container">
-          <div class="price-original">Rp 1.250.000</div>
-          <div class="price">Rp 1.000.000</div>
-        </div>
-        <a href="https://wa.me/p/24996652253278948/6285186897872" class="btn btn-green">Pesan</a>
-      </div>
+      <a href="https://wa.me/p/25114533764868283/6285186897872" target="_blank" class="btn">Pesan Basic</a>
     </div>
-  </section>
+
+    <!-- Paket Standard -->
+    <div class="paket-card standard">
+      <h4>Paket Standard</h4>
+      <p>▪️ 1 Design Logo Standard<br>▪️ File Master (AI/CDR)<br>▪️ 5 Konten Sosmed<br>▪️ 4x Revisi</p>
+      <div class="price-container">
+        <div class="price-original">Rp 750.000</div>
+        <div class="price">Rp 600.000</div>
+      </div>
+      <a href="https://wa.me/p/24927106206919557/6285186897872" target="_blank" class="btn">Pesan Standard</a>
+    </div>
+
+    <!-- Paket Premium -->
+    <div class="paket-card premium">
+      <h4>Paket Premium</h4>
+      <p>▪️ Logo Eksklusif<br>▪️ 10 Konten Sosmed<br>▪️ Filosofi Logo<br>▪️ Unlimited Revisi</p>
+      <div class="price-container">
+        <div class="price-original">Rp 1.250.000</div>
+        <div class="price">Rp 1.000.000</div>
+      </div>
+      <a href="https://wa.me/p/24996652253278948/6285186897872" target="_blank" class="btn">Pesan Premium</a>
+    </div>
+
+    <!-- Paket Branding -->
+    <div class="paket-card branding">
+      <h4>Paket Branding</h4>
+      <p>▪️ Logo Eksklusif (Master)<br>▪️ 15 Konten Sosmed<br>▪️ Desain Banner & Kartu Nama<br>▪️ Brand Guideline<br>▪️ Unlimited Revisi</p>
+      <div class="price-container">
+        <div class="price-original">Rp 1.750.000</div>
+        <div class="price">Rp 1.500.000</div>
+      </div>
+      <a href="https://wa.me/6285186897872?text=Halo%20Ruang%20Creative,%20saya%20tertarik%20dengan%20Paket%20Branding%20Lengkap." target="_blank" class="btn">Pesan Branding</a>
+    </div>
+  </div>
 
   <section id="portfolio">
     <h3>Portofolio</h3>
@@ -156,11 +174,11 @@ import MainLayout from '../layouts/MainLayout.astro';
   <section id="sponsors">
     <h3>Dipercaya Oleh</h3>
     <div class="sponsor-container">
-      <img src="/images/sponsor/dana.png" alt="Sponsor 1" />
-      <img src="/images/sponsor/gopay.png" alt="Sponsor 2" />
-      <img src="/images/sponsor/qris.svg" alt="Sponsor 3" />
-      <img src="/images/sponsor/shopepay.png" alt="Sponsor 4" />
-      <img src="/images/sponsor/ovo.jpg" alt="Sponsor 5" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/16/OVO_logo.svg" alt="OVO">      
+    <img src="https://upload.wikimedia.org/wikipedia/commons/7/72/Logo_dana_blue.svg" alt="Dana">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/86/Gopay_logo.svg" alt="Gopay">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/QRIS_logo.svg" alt="QRIS">
+  </div>
     </div>
   </section>
 
